@@ -1,0 +1,159 @@
+/* Valores generales */
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+img{
+    width: 100%;
+}
+
+a{
+    text-decoration: none;
+}
+
+ul li{
+    list-style: none;
+}
+
+
+/* valores header */
+
+header{
+    padding: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    position: sticky;
+    top: 0;    
+    background-color: rgba(0, 0, 0, 0.656);
+    z-index: 3;
+    position: relative;
+    z-index: 2;
+}
+
+header h1{
+    color: white;
+}
+
+header nav ul{
+    display: flex;
+}
+
+header nav ul li a{
+    padding: 4px;
+    margin: 0 10px 0 0;
+    font-size: 20px;
+    color: white;
+    border-radius: 3px;
+}
+
+header nav ul li a:hover{
+    color: black;
+    background-color: rgba(238, 44, 44, 0.767);
+}
+
+/* Fondo */
+
+main{
+    height: 100vh;
+    width: 100vw;
+    padding-top: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;    
+    
+}
+
+main h1, main .text_container{
+    padding: 10px;    
+    color: white;
+    background-color: rgba(34, 4, 0, 0.349);
+    border-radius: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+main h1{   
+    font-size: 40px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+main p{
+    margin: 0 auto;
+    max-width: 500px;
+    text-align: justify;
+    font-size: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+main a{
+    padding: 10px;    
+    font-size: 30px;
+    background-color: rgba(0, 0, 0, 0.656);
+    color: white;
+    border-radius: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+main a:hover{
+    border: 2px rgb(145, 45, 45) solid;
+    background-color: rgb(13, 16, 20);
+
+}
+
+@media screen and (max-width: 600px){
+    header{
+        flex-direction: column;
+        text-align: center
+    }
+}
+
+.caja-video {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none; 
+}
+
+.caja-video .video-bg {
+  position: absolute;
+  top: 50%; left: 50%;
+  /* Usamos un aspect-ratio de 16:9 y lo estiramos para cubrir SIEMPRE el viewport */
+  width: 120vw;
+  height: 67.5vw;  /* 120 * 9/16 = 67.5 */
+  min-width: 100vw;
+  min-height: 100vh;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border: none;
+  background: #000;
+}
+
+/* Ajuste para pantallas muy verticales */
+@media (max-aspect-ratio: 16/9) {
+  .caja-video .video-bg {
+    width: 177.78vh;     
+    height: 100vh;
+  }
+}
